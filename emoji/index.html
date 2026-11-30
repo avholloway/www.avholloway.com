@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emoji to Escape Sequence</title>
+    <style>
+        textarea {
+            height: 150px;
+            width: 100%;
+            font-size: 200%;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Emoji to Escape Sequence</h1>
+    <h2>Input</h2>
+    <textarea id="user-input"></textarea>
+    <h2>Output</h2>
+    <textarea id="generated-output"></textarea>
+    <script>
+      const user_input = document.querySelector("#user-input");
+      const generated_output = document.querySelector("#generated-output");
+      user_input.addEventListener("input", () => {
+        generated_output.textContent = toUtf16Escapes(user_input.value);
+      });
+      function toUtf16Escapes(str) {
+        let out = "";
+        for (let i = 0; i < str.length; i++) {
+          const codePoint = str.codePointAt(i);
+
+          if (codePoint > 0xffff) {
+            // Surrogate pair: high surrogate + low surrogate
+            const adjusted = codePoint - 0x10000;
+            const high = 0xd800 + (adjusted >> 10);
+            const low = 0xdc00 + (adjusted & 0x3ff);
+            out +=
+              "\\u" +
+              high.toString(16).toUpperCase().padStart(4, "0") +
+              "\\u" +
+              low.toString(16).toUpperCase().padStart(4, "0");
+            i++; // Skip the low surrogate unit already consumed
+          } else {
+            out +=
+              "\\u" + codePoint.toString(16).toUpperCase().padStart(4, "0");
+          }
+        }
+        return out;
+      }
+    </script>
+  </body>
+</html>
