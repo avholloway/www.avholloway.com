@@ -12,7 +12,7 @@ await app.listen();
 const sidebar = await app.context.getSidebar();
 
 app.on("sidebar:callStateChanged", (call) => {
-    // log("Call state changed. New call object:", call);
+    console.log("Call state changed. New call object:", call);
     if (call.state.toLowerCase() === "started" && call.remoteParticipants.length) {
         log(`!! NEW CALL !! ${call.remoteParticipants.callerID} - ${call.remoteParticipants.name}`);
     }
