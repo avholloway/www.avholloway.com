@@ -18,5 +18,6 @@ app.on("sidebar:callStateChanged", (call) => {
         log(`!! NEW CALL !! ${call.remoteParticipants[0].callerID} - ${call.remoteParticipants[0].name}`);
         const crm = document.querySelector("#crm");
         crm.src = `${crm_url}?ANI=${call.remoteParticipants[0].callerID}`;
+        log(crm.src);
     }
 });
