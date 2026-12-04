@@ -25,6 +25,11 @@ function handleSetShare() {
     });
 }
 
+// reloads the page
+function handlePageReload() {
+    window.location = window.location;
+}
+
 // Utility function to log app messages
 function log(type, data) {
     var ul = document.getElementById("console");
