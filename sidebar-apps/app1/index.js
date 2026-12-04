@@ -4,6 +4,11 @@ var app = new window.Webex.Application();
 // Wait for onReady() promise to fulfill before using framework
 app.onReady().then(() => {
     log("App ready. Instance", app);
+    app.context.getUser().then((user)=> {
+        log("User ID", user.id)
+    }).catch((errorcode) => {
+        log("Error", errorcode)
+    });
 }).catch((errorcode) =>  {
     log("Error with code: ", Webex.Application.ErrorCodes[errorcode])
 });
