@@ -1,4 +1,7 @@
-const sidebar_app = new window.webex.Application();
-await sidebar_app.onReady();
 const dca = document.querySelector("#dynamic-content-area");
-dca.innerHTML = "app ready";
+dca.innerHTML = "getting the app ready...";
+
+const app = new window.webex.Application();
+await app.onReady();
+
+dca.innerHTML = "app is ready!";
