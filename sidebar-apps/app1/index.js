@@ -6,6 +6,7 @@ app.onReady().then(() => {
     log("App ready. Instance", app);
     app.context.getUser().then((user)=> {
         log("User ID", user.id)
+        log("User Email", user.email);
     }).catch((errorcode) => {
         log("Error", errorcode)
     });
