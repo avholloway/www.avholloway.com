@@ -27,7 +27,7 @@ function handleSetShare() {
 
 // reloads the page
 function handlePageReload() {
-    window.location = window.location;
+    location.reload();
 }
 
 // Utility function to log app messages
