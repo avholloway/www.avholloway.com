@@ -1,4 +1,9 @@
-const dca = document.querySelector("#dynamic-content-area");
+function log(what) {
+    const dca = document.querySelector("#dynamic-content-area");
+    const div = document.createElement("div");
+    div.textContent = what;
+    dca.prepend(div);
+}
 
 const app = new window.webex.Application();
 await app.onReady();
@@ -7,5 +12,8 @@ await app.listen();
 const sidebar = await app.context.getSidebar();
 
 app.on("sidebar:callStateChanged", (call) => {
-    console.log("Call state changed. New call object:", call);
+    // log("Call state changed. New call object:", call);
+    if (call.state.toLowerCase() === "started" && call.remoteParticipants.length) {
+        log(`!! NEW CALL !! ${call.remoteParticipants.callerID} - ${call.remoteParticipants.name}`);
+    }
 });
