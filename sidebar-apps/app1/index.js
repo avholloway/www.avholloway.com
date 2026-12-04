@@ -8,6 +8,7 @@ function log(what) {
 const app = new window.webex.Application();
 await app.onReady();
 await app.listen();
+const crm_url = "https://www.avholloway.com/sidebar-apps/app1/crm.html";
 
 const sidebar = await app.context.getSidebar();
 
@@ -16,6 +17,6 @@ app.on("sidebar:callStateChanged", (call) => {
     if (call.state.toLowerCase() === "started" && call.remoteParticipants.length) {
         log(`!! NEW CALL !! ${call.remoteParticipants[0].callerID} - ${call.remoteParticipants[0].name}`);
         const crm = document.querySelector("#crm");
-        crm.src += call.remoteParticipants[0].callerID;
+        crm.src = `${crm_url}?ANI=${call.remoteParticipants[0].callerID}`;
     }
 });
