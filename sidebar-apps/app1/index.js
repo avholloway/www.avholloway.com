@@ -1,7 +1,11 @@
 const dca = document.querySelector("#dynamic-content-area");
-dca.innerHTML = "getting the app ready...";
 
 const app = new window.webex.Application();
 await app.onReady();
+await app.listen();
 
-dca.innerHTML = "app is ready!";
+const sidebar = await app.context.getSidebar();
+
+app.on("sidebar:callStateChanged", (call) => {
+    console.log("Call state changed. New call object:", call);
+});
