@@ -15,5 +15,7 @@ app.on("sidebar:callStateChanged", (call) => {
     console.log("Call state changed. New call object:", call);
     if (call.state.toLowerCase() === "started" && call.remoteParticipants.length) {
         log(`!! NEW CALL !! ${call.remoteParticipants[0].callerID} - ${call.remoteParticipants[0].name}`);
+        const crm = document.querySelector("#crm");
+        crm.src += call.remoteParticipants[0].callerID;
     }
 });
