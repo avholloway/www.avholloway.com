@@ -13,15 +13,12 @@
         left: 12px !important;
         bottom: 12px !important;
       }
-      .multiselect-native-select label.radio
-        color: red !important;
-      }
     </style>
   </head>
   <body>
     <h1>Webex Contact Center Live Chat</h1>
     <p>
-      9:08am
+      9:14am
     </p>
     <div style="display: none">
       Name: <input id="customer_name" name="customer_name" /><br />
@@ -99,6 +96,14 @@
         },
       };
       i.t(function (t) {});
+
+      const style = document.createElement('style');
+style.textContent = `
+  ul.multiselect-container.dropdown-menu li a label.radio {
+    color: red !important;
+  }
+`;
+o.document.head.appendChild(style);
 
       // custom code addition to pass website data to webex connect flow
       // setup a recurring check every 250ms to know when we're ready to send data
