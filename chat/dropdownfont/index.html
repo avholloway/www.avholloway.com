@@ -18,7 +18,7 @@
   <body>
     <h1>Webex Contact Center Live Chat</h1>
     <p>
-      9:21am
+      9:25am
     </p>
     <div style="display: none">
       Name: <input id="customer_name" name="customer_name" /><br />
@@ -185,6 +185,7 @@
           */
 
           const chat_frame = document.querySelector("#iframechatwindow");
+          const chat_dom = chat_frame.contentWindow ? chat_frame.contentWindow.document : chat_frame.contentDocument;
           const chat_style = document.createElement("style");
           chat_style.textContent = `
           label.radio {
@@ -192,12 +193,7 @@
             font-weight: bold !important;
           }
           `;
-          console.log(
-              "%ciFrome",
-              "color: coral; font-weight: bold;",
-            );
-            console.log(typeof chat_frame.head);
-          chat_frame.head.appendChild(chat_style);
+          chat_dom.head.appendChild(chat_style);
 
           /*
 
