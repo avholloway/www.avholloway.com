@@ -18,7 +18,7 @@
   <body>
     <h1>Webex Contact Center Live Chat</h1>
     <p>
-      9:14am
+      9:15am
     </p>
     <div style="display: none">
       Name: <input id="customer_name" name="customer_name" /><br />
@@ -96,14 +96,6 @@
         },
       };
       i.t(function (t) {});
-
-      const style = document.createElement('style');
-style.textContent = `
-  ul.multiselect-container.dropdown-menu li a label.radio {
-    color: red !important;
-  }
-`;
-o.document.head.appendChild(style);
 
       // custom code addition to pass website data to webex connect flow
       // setup a recurring check every 250ms to know when we're ready to send data
@@ -190,6 +182,8 @@ o.document.head.appendChild(style);
             }, 2000);
           });
 
+          */
+
           const chat_button_frame = document.querySelector("#imi-chatbutton");
           chat_button_frame.classList.add("customized-imi-chatbutton");
 
@@ -197,6 +191,14 @@ o.document.head.appendChild(style);
           const chat_button_obj = chat_button_dom.querySelector("#widgetlbtn");
 
           const chat_window = document.querySelector("#divchatmain");
+
+      const style = document.createElement('style');
+style.textContent = `
+  ul.multiselect-container.dropdown-menu li a label.radio {
+    color: red !important;
+  }
+`;
+chat_button_dom.head.appendChild(style);
           chat_window.classList.add("customized-divchatmain");
 
           document.querySelector("#custom-chat-button").addEventListener("click", _ => {
